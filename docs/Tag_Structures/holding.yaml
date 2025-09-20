@@ -1,0 +1,56 @@
+website:
+ - https://danbooru.donmai.us/wiki_pages/holding
+
+description: Someone is holding an object. This tag should only be used for items you can pick up and carry with your hands. Don't use for holding body parts (like holding hands, or holding someone's breasts), or for holding clothing being worn (like a skirt hold), or for holding things with something other than the hands (like a mouth hold, holding with feet, or holding with tail). To search for something specific being held, just use two tags together, like this holding popsicle. Note that these searches don't always work well. Many posts of a search like holding hat are people wearing hats while holding other things, so it would be ineffective to see people holding hats. Hence the existence of specialized tags.
+
+List of holding tags:
+  describe: all of these are danbooru_explicit_tags
+  attributes: [character_can_act_on, object_can_exist_relative_to_other_object]
+  general:
+    - Holding book
+    - Holding bowl
+    - Holding card
+    - Holding condom
+    - Holding fishing rod
+    - Holding flower
+    - Holding gift
+    - Holding hammer
+    - Holding phone
+    - Holding Poke Ball
+    - Holding weapon
+    - Holding tissue
+  Food:
+    - Holding candy cane
+    - Holding fruit
+    - Holding lollipop
+    - Holding pizza
+    - Holding pumpkin
+  Clothes and accessories:
+    - Holding boots
+    - Holding bra
+    - Holding removed eyewear
+    - Holding unworn hat
+    - Holding panties
+    - Holding sandals
+    - Holding shoes
+    - Holding unworn skirt
+  Utensils:
+    - Holding fork
+    - Holding knife
+    - Holding ladle
+    - Holding rolling pin
+    - Holding spoon
+  Body parts:
+    - Holding bone
+    - Holding another's hair
+    - Holding own hair
+    - Holding hands
+    - Holding another's tail
+    - Holding own tail
+See also:
+  Between fingers
+  Between toes
+  grabbing
+  Holding with feet
+  Prehensile hair
+  Prehensile tail

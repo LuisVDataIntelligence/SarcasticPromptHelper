@@ -1,0 +1,1155 @@
+ImageElements:
+  Entities:
+    Definition: >
+      Characters and their identities. Includes species, genders, body types,
+      and relational roles. Defines who or what is present in the image.
+
+    Genders:
+      Definition: >
+        Gender identity or sex classification. Non-unique to allow hybrid labeling.
+      Attributes:
+        - non_unique
+      ExplicitTags:
+        Source: danbooru
+        Values:
+          - male
+          - female
+          - boy
+          - girl
+          - futa
+          - herm
+          - newhalf
+          - transgender
+          - intersex
+          - androgynous
+          - genderless
+
+    AgeRelatedGenderTags:
+      Definition: >
+        Age-related gender archetypes used in stylized tagging.
+      ExplicitTags:
+        Source: danbooru
+        Values:
+          - shota
+          - loli
+          - toddler
+          - child
+          - teen
+          - young_adult
+          - onee-san
+          - oji-san
+          - ojousama
+          - bishounen
+          - bishoujo
+          - milf
+          - dilf
+          - oji-sama
+          - onee-chan
+          - ojisan
+
+    BodyTypes:
+      Definition: >
+        Physical build, height impression, and general physique. Multiple may apply.
+      Attributes:
+        - non_unique
+      ExplicitTags:
+        Source: danbooru
+        Values:
+          - slim
+          - average
+          - muscular
+          - chubby
+          - overweight
+          - petite
+          - tall
+          - short
+          - lanky
+          - broad_shoulders
+          - pear_shaped
+          - hourglass
+          - curvy
+          - busty
+          - flat_chested
+          - toned
+          - athletic
+          - stocky
+          - husky
+          - childlike
+          - elderly
+          - androgynous
+
+    Species:
+      Definition: >
+        Character races, animal-hybrids, and fantasy beings. Gendered variants included.
+
+      ExplicitTags:
+        Definition: >
+          Dataset-verified species+gender combinations explicitly found in Danbooru.
+          These are known to work with models trained on Danbooru-style tags.
+        Source: danbooru
+        Values:
+          - wolf_girl
+          - cat_girl
+          - fox_girl
+          - dog_girl
+          - bunny_girl
+          - mouse_girl
+          - bear_girl
+          - panda_girl
+          - lion_girl
+          - tiger_girl
+          - dragon_girl
+          - bird_girl
+          - cow_girl
+          - horse_girl
+          - sheep_girl
+          - goat_girl
+          - wolf_boy
+          - cat_boy
+          - fox_boy
+          - dog_boy
+          - bunny_boy
+          - mouse_boy
+          - bear_boy
+          - panda_boy
+          - lion_boy
+          - tiger_boy
+          - dragon_boy
+          - bird_boy
+          - cow_boy
+          - horse_boy
+          - sheep_boy
+          - goat_boy
+
+      Composability:
+        Definition: >
+          Rules for composing non-gendered species with gender tags and normalizing results.
+          Keeps parity with Danbooru naming while avoiding massive duplication.
+        Attributes:
+          - compositional
+          - expandable
+        ComposableWith:
+          - Entities.Genders
+        Templates:
+          species_gender:
+            Definition: >
+              Compose a base species with a gender variant suffix to form a dataset-aligned tag.
+            Source: danbooru
+            Pattern: "<species>_<gender_variant>"
+            SpeciesBase:
+              ExplicitTags:
+                Source: danbooru
+                Values:
+                  - wolf
+                  - cat
+                  - fox
+                  - dog
+                  - bunny
+                  - mouse
+                  - bear
+                  - panda
+                  - lion
+                  - tiger
+                  - dragon
+                  - bird
+                  - cow
+                  - horse
+                  - sheep
+                  - goat
+            GenderVariants:
+              ExplicitTags:
+                Source: danbooru
+                Values:
+                  - girl
+                  - boy
+            ExpansionExamples:
+              - "wolf + girl -> wolf_girl"
+              - "cat + boy -> cat_boy"
+        Normalization:
+          ImpliedGenderPatterns:
+            "*_girl": female
+            "*_boy": male
+          Redundancy:
+            Rule: >
+              If a hybrid implies a gender (e.g., wolf_girl), adding the explicit gender tag
+              (female) is allowed but redundant.
+          Conflicts:
+            Rule: >
+              If the implied gender conflicts with an explicit gender tag (e.g., wolf_girl + male),
+              mark as conflict for review.
+
+    MythicalMonsterSpecies:
+      Definition: Non-human fantasy species and monsters.
+      ExplicitTags:
+        Source: danbooru
+        Values:
+          - oni
+          - kitsune
+          - succubus
+          - incubus
+          - vampire
+          - zombie
+          - ghost
+          - lich
+          - goblin
+          - orc
+          - troll
+          - centaur
+          - naga
+          - harpy
+          - minotaur
+          - cyclops
+          - fairy
+          - elemental
+          - yokai
+          - chimera
+
+    Tails:
+      Definition: Tail attributes and compositional tailing of species.
+      TailTypes:
+        Definition: Base tail forms attachable to characters.
+        Attributes:
+          - non_unique
+        ExplicitTags:
+          Source: danbooru
+          Values:
+            - small_tail
+            - big_tail
+            - skinny_tail
+            - fluffy_tail
+            - bushy_tail
+            - long_tail
+            - short_tail
+            - curled_tail
+            - spiked_tail
+            - segmented_tail
+            - multiple_tails
+      WithTails:
+        Definition: Compositional tail tags appended to species.
+        Attributes:
+          - compositional
+          - non_unique
+        ExplicitTags:
+          Source: danbooru
+          Values:
+            - "wolf_girl, tail"
+            - "cat_girl, tail"
+            - "fox_girl, tail"
+            - "dog_girl, tail"
+            - "bunny_girl, tail"
+            - "lion_girl, tail"
+            - "tiger_girl, tail"
+            - "dragon_girl, tail"
+            - "mouse_girl, tail"
+            - "bear_girl, tail"
+
+    Wings:
+      Definition: Wing attributes and winged species variants; anatomical or compositional.
+      WingTypes:
+        Definition: Base wing forms attachable to characters.
+        Attributes:
+          - non_unique
+        ExplicitTags:
+          Source: danbooru
+          Values:
+            - small_wings
+            - large_wings
+            - feathered_wings
+            - bat_wings
+            - dragon_wings
+            - angel_wings
+            - demon_wings
+            - insect_wings
+            - butterfly_wings
+            - moth_wings
+            - fairy_wings
+            - mechanical_wings
+            - transparent_wings
+            - multiple_wings
+            - torn_wings
+      WithWings:
+        Definition: Compositional wing tags appended to species.
+        Attributes:
+          - compositional
+          - non_unique
+        ExplicitTags:
+          Source: danbooru
+          Values:
+            - "wolf_girl, wings"
+            - "cat_girl, wings"
+            - "fox_girl, wings"
+            - "dog_girl, wings"
+            - "bunny_girl, wings"
+            - "lion_girl, wings"
+            - "tiger_girl, wings"
+            - "dragon_girl, wings"
+            - "bear_girl, wings"
+
+    RelationshipsRoles:
+      Definition: Social, familial, and role-based relationships between characters.
+      ExplicitTags:
+        Source: danbooru
+        Values:
+          - teacher_student
+          - doctor_patient
+          - nurse_patient
+          - master_servant
+          - maid_master
+          - knight_princess
+          - prince_princess
+          - king_queen
+          - king_knight
+          - mother_child
+          - father_child
+          - father_daughter
+          - father_son
+          - mother_daughter
+          - mother_son
+          - brother_sister
+          - sister_sister
+          - brother_brother
+          - cousins
+          - lovers
+          - rivals
+          - friends
+          - enemies
+          - senpai_kouhai
+          - boss_employee
+          - coworker_coworker
+          - idol_fan
+          - trainer_trainee
+          - adventurer_party
+          - soldier_commander
+
+  Appearance:
+    Definition: >
+      Visual features and adornments of characters. Defines how the entity looks.
+
+    HairStyles:
+      Definition: Hair styling and arrangement.
+      ExplicitTags:
+        Source: danbooru
+        Values:
+          - short
+          - long
+          - ponytail
+          - bun
+          - braid
+          - wavy
+          - curly
+          - straight
+          - buzzcut
+          - mohawk
+    HairColors:
+      Definition: Hair color palettes.
+      ExplicitTags:
+        Source: danbooru
+        Values:
+          - blonde
+          - brunette
+          - black
+          - red
+          - silver
+          - white
+          - blue
+          - green
+          - pink
+          - purple
+          - multicolor
+    EyeColors:
+      Definition: Iris colors and conditions.
+      ExplicitTags:
+        Source: danbooru
+        Values:
+          - blue
+          - green
+          - brown
+          - hazel
+          - gray
+          - amber
+          - violet
+          - heterochromia
+    ClothingStyles:
+      Definition: Overall outfit styles.
+      ExplicitTags:
+        Source: danbooru
+        Values:
+          - casual
+          - formal
+          - sporty
+          - gothic
+          - punk
+          - vintage
+          - futuristic
+          - business
+          - streetwear
+    ShirtTypes:
+      Definition: Upper garments.
+      ExplicitTags:
+        Source: danbooru
+        Values:
+          - tshirt
+          - tank_top
+          - crop_top
+          - long_sleeve_shirt
+          - button_up_shirt
+          - polo_shirt
+          - hoodie
+          - sweater
+          - cardigan
+          - blouse
+    PantTypes:
+      Definition: Lower garments and skirts.
+      ExplicitTags:
+        Source: danbooru
+        Values:
+          - jeans
+          - shorts
+          - skirt
+          - leggings
+          - dress_pants
+          - cargo_pants
+          - capris
+          - sweatpants
+          - overalls
+          - culottes
+    Hats:
+      Definition: Headwear.
+      ExplicitTags:
+        Source: danbooru
+        Values:
+          - baseball_cap
+          - beanie
+          - fedora
+          - sun_hat
+          - cowboy_hat
+          - beret
+          - bucket_hat
+          - visor
+          - crown
+          - tiara
+    Shoes:
+      Definition: Footwear.
+      ExplicitTags:
+        Source: danbooru
+        Values:
+          - sneakers
+          - sandals
+          - boots
+          - high_heels
+          - flats
+          - loafers
+          - slippers
+          - flip_flops
+          - clogs
+          - wedges
+    WaistAccessories:
+      Definition: Items worn on the waist.
+      ExplicitTags:
+        Source: danbooru
+        Values:
+          - belt
+          - sash
+          - corset_belt
+          - fanny_pack
+          - waist_pouch
+          - purse
+          - side_bag
+          - chain_belt
+          - obi
+          - tool_belt
+    WristJewelryTypes:
+      Definition: Wrist accessories and jewelry.
+      ExplicitTags:
+        Source: danbooru
+        Values:
+          - bracelet
+          - bangle
+          - wristband
+          - watch
+          - charm_bracelet
+          - leather_bracelet
+          - bead_bracelet
+          - chain_bracelet
+    FeetJewelryTypes:
+      Definition: Foot adornments.
+      ExplicitTags:
+        Source: danbooru
+        Values:
+          - anklet
+          - toe_ring
+          - foot_chain
+          - barefoot_sandals
+          - anklet_with_bells
+    NeckJewelryTypes:
+      Definition: Neck adornments.
+      ExplicitTags:
+        Source: danbooru
+        Values:
+          - necklace
+          - pendant
+          - choker
+          - chain
+          - locket
+          - pearl_necklace
+          - beaded_necklace
+          - ribbon_choker
+          - medallion
+    EarTypes:
+      Definition: Ear morphology.
+      ExplicitTags:
+        Source: danbooru
+        Values:
+          - pointed_ears
+          - floppy_ears
+          - long_ears
+          - short_ears
+          - animal_ears
+          - cat_ears
+          - dog_ears
+          - rabbit_ears
+          - fox_ears
+          - elf_ears
+          - demon_ears
+    TailTypes:
+      Definition: Repeated for appearance-level filtering.
+      ExplicitTags:
+        Source: danbooru
+        Values:
+          - small_tail
+          - big_tail
+          - skinny_tail
+          - fluffy_tail
+          - bushy_tail
+          - long_tail
+          - short_tail
+          - curled_tail
+          - spiked_tail
+          - segmented_tail
+          - multiple_tails
+    Nails:
+      Definition: Fingernail styles and finishes.
+      ExplicitTags:
+        Source: danbooru
+        Values:
+          - short_nails
+          - long_nails
+          - medium_nails
+          - thin_nails
+          - thick_nails
+          - painted_nails
+          - french_tip
+          - glitter_nails
+          - patterned_nails
+          - decorated_nails
+          - natural_nails
+    MakeupTypes:
+      Definition: Cosmetic makeup types.
+      ExplicitTags:
+        Source: danbooru
+        Values:
+          - lipstick
+          - lip_gloss
+          - matte_lipstick
+          - eyeshadow
+          - smokey_eyes
+          - eyeliner
+          - winged_eyeliner
+          - mascara
+          - blush
+          - foundation
+          - contour
+          - highlighter
+          - face_paint
+          - glitter_makeup
+          - body_paint
+    Accessories:
+      Definition: General accessories worn on the body.
+      ExplicitTags:
+        Source: danbooru
+        Values:
+          - glasses
+          - hat
+          - scarf
+          - necklace
+          - earrings
+          - watch
+          - gloves
+          - mask
+          - backpack
+          - belt
+
+  ActionsGestures:
+    Definition: >
+      Body language, movement, facial activity, symbolic overlays, and other dynamic details.
+      Defines what the entity is doing or expressing.
+
+    Poses:
+      Definition: Static or semi-static whole-body positions.
+      ExplicitTags:
+        Source: danbooru
+        Values:
+          - standing
+          - sitting
+          - lying_down
+          - crouching
+          - kneeling
+          - squatting
+          - leaning
+          - reclining
+          - stretching
+          - reaching
+          - crossing_arms
+          - arms_behind_head
+          - arms_crossed_behind_back
+          - one_leg_up
+          - on_tiptoes
+          - looking_back
+          - looking_up
+          - looking_down
+          - turned_away
+          - back_to_viewer
+          - side_view
+          - profile
+          - facing_forward
+          - walking_pose
+          - running_pose
+          - dancing_pose
+          - saluting
+          - bowing
+          - praying_pose
+          - victory_pose
+    Actions:
+      Definition: General actions and behaviors performed by the character.
+      ExplicitTags:
+        Source: danbooru
+        Values:
+          - walking
+          - running
+          - jumping
+          - flying
+          - swimming
+          - dancing
+          - singing
+          - playing_instrument
+          - fighting
+          - sparring
+          - attacking
+          - defending
+          - holding_object
+          - eating
+          - drinking
+          - cooking
+          - sleeping
+          - reading
+          - writing
+          - drawing
+          - painting
+          - using_phone
+          - typing
+          - gaming
+          - driving
+          - riding
+          - climbing
+          - falling
+          - pointing
+          - waving
+          - hugging
+
+      SelfDirected:
+        Definition: Actions performed only on oneself, not on others.
+        Attributes:
+          - self_only
+        ExplicitTags:
+          Source: danbooru
+          Values:
+            - hand_on_self_shoulders_and_up
+            - adjusting_eyewear
+            - hand_on_own_ear
+            - hand_on_own_head
+            - hand_on_own_face
+            - hand_on_own_forehead
+            - hand_on_own_cheek
+            - hand_on_own_chin
+            - head_rest
+            - hand_on_headwear
+            - hands_on_self_upper_body_except_breasts
+            - hand_on_own_neck
+            - hand_on_own_chest
+            - hand_on_own_shoulder
+            - hand_on_own_stomach
+            - hand_on_own_arm
+            - hand_on_own_elbow
+
+      PersonDirected:
+        Definition: Hand actions placed on another person.
+        UpperBody:
+          Attributes:
+            - person_directed
+            - upper_body
+          ExplicitTags:
+            Source: danbooru
+            Values:
+              - adjusting_anothers_hair
+              - hand_on_anothers_ear
+              - hand_on_anothers_head
+              - headpat
+              - hand_on_anothers_face
+              - hand_on_anothers_cheek
+              - cheek_pinch
+              - cheek_poking
+              - cheek_squash
+              - hand_on_anothers_chin
+              - hand_on_anothers_neck
+              - strangling
+        LowerBody:
+          Attributes:
+            - person_directed
+            - below_shoulders
+          ExplicitTags:
+            Source: danbooru
+            Values:
+              - arm_around_shoulder
+              - hand_on_anothers_arm
+              - hand_on_anothers_back
+              - patting_back
+              - hand_on_anothers_chest
+              - hand_on_anothers_shoulder
+              - hand_on_anothers_stomach
+
+      Templates:
+        Definition: Placeholder-driven actions to reduce duplication. Expand with TemplateTargets.
+        Attributes:
+          - compositional
+          - expandable
+        Values:
+          - hand_on_$SELF
+          - hand_on_$PERSON
+      TemplateTargets:
+        Definition: Valid substitutions for $SELF and $PERSON placeholders.
+        SELF:
+          - head
+          - face
+          - ear
+          - chin
+          - cheek
+          - forehead
+          - chest
+          - stomach
+          - shoulder
+          - arm
+          - elbow
+        PERSON:
+          - head
+          - face
+          - shoulder
+          - hand
+          - waist
+          - back
+          - leg
+
+    MovementDetails:
+      Definition: Micro-movements and small-scale body motion.
+      ExplicitTags:
+        Source: danbooru
+        Values:
+          - pushing_away_from_wall
+          - leaning_on_wall
+          - sliding_down_wall
+          - shaking_head
+          - nodding
+          - shrugging
+          - stretching_arms
+          - stretching_legs
+          - twisting_body
+          - turning_head
+          - shaking_hands
+          - snapping_fingers
+          - clapping
+          - stomping
+          - tiptoeing
+          - pacing
+          - fidgeting
+          - trembling
+          - shivering
+          - swaying
+          - spinning
+          - balancing_on_one_leg
+          - shifting_weight
+          - adjusting_glasses
+          - fixing_hair
+          - pulling_sleeves
+          - rubbing_hands
+          - scratching_head
+          - crossing_legs
+          - uncrossing_legs
+
+    HandPlacement:
+      Definition: Static, non-aggressive hand placements.
+      ExplicitTags:
+        Source: danbooru
+        Values:
+          - hands_on_hips
+          - hand_on_chin
+          - hand_on_face
+          - hand_in_pocket
+          - hands_behind_back
+          - hands_clasped
+          - hand_reaching_out
+          - hand_pointing
+          - hand_salute
+          - hand_covering_mouth
+          - hands_folded
+          - hand_on_chest
+          - hand_on_head
+          - hands_in_prayer
+          - hands_crossed
+
+    FacialMicroMovements:
+      Definition: Small facial gestures and muscle actions.
+      ExplicitTags:
+        Source: danbooru
+        Values:
+          - winking
+          - blinking
+          - biting_lip
+          - licking_lips
+          - puffing_cheeks
+          - sucking_cheeks
+          - raising_eyebrows
+          - furrowing_brows
+          - narrowing_eyes
+          - rolling_eyes
+          - squinting
+          - flaring_nostrils
+          - tilting_head
+          - pouting
+          - smirking
+          - grinning
+          - frowning
+          - yawning
+          - sneering
+          - sticking_out_tongue
+
+    MouthMovements:
+      Definition: Mouth openness and lip-specific actions.
+      ExplicitTags:
+        Source: danbooru
+        Values:
+          - open_mouth
+          - closed_mouth
+          - clenched_teeth
+          - crooked_smile
+          - toothy_grin
+          - pouty_lips
+          - parted_lips
+          - lip_bite
+          - tongue_out
+          - lip_curl
+          - tongue_over_lip
+          - gritted_teeth
+
+    Expressions:
+      Definition: High-level emotional expressions.
+      ExplicitTags:
+        Source: danbooru
+        Values:
+          - happy
+          - sad
+          - angry
+          - surprised
+          - neutral
+          - smug
+          - crying
+          - laughing
+          - confused
+          - tired
+          - blushing
+          - embarrassed
+          - mischievous
+          - shy
+          - bored
+
+    LookingDirection:
+      Definition: Eye gaze and facing directions.
+      ExplicitTags:
+        Source: danbooru
+        Values:
+          - looking_at_viewer
+          - looking_away
+          - looking_to_the_side
+          - looking_up
+          - looking_down
+          - looking_back
+          - looking_forward
+          - looking_over_shoulder
+          - looking_at_object
+          - eyes_closed
+          - eyes_averted
+          - glancing
+          - side_eye
+          - staring
+          - wide_eyed
+
+    TextExpressions:
+      Definition: On-image text, interjections, and SFX.
+      Attributes:
+        - overlay
+        - non_unique
+      ExplicitTags:
+        Source: danbooru
+        Values:
+          - A
+          - Get
+          - H
+          - K.O.
+          - No
+          - Nyan
+          - Pika pika pikarin jankenpon
+          - Va
+          - VS
+          - Yes
+          - Zzz
+          - "..."
+          - "!"
+          - "?"
+          - "!!"
+          - "!?"
+          - "...?"
+          - "...!"
+
+    OverlayElements:
+      Definition: Non-diegetic overlays that sit on top of the art.
+      Attributes:
+        - overlay
+        - non_unique
+      ExplicitTags:
+        Source: danbooru
+        Values:
+          - body_writing
+          - name_tag
+          - dialogue_box
+
+  EnvironmentSetting:
+    Definition: >
+      Scene context and conditions. Defines where and under what conditions the scene happens.
+
+    Environments:
+      Definition: Physical and fictional locations.
+      Natural:
+        ExplicitTags:
+          Source: danbooru
+          Values:
+            - beach
+            - forest
+            - jungle
+            - desert
+            - mountain
+            - river
+            - swamp
+            - tundra
+            - volcano
+            - cave
+            - canyon
+            - savanna
+            - field
+            - meadow
+            - flower_garden
+            - bamboo_forest
+            - rainforest
+      UrbanModern:
+        ExplicitTags:
+          Source: danbooru
+          Values:
+            - city
+            - street
+            - alleyway
+            - rooftop
+            - library
+            - classroom
+            - school
+            - laboratory
+            - hospital
+            - stadium
+            - theater
+            - amusement_park
+            - arcade
+            - bar
+            - café
+            - restaurant
+            - kitchen
+            - bedroom
+            - bathroom
+            - living_room
+            - office
+            - train_station
+            - airport
+            - bus_stop
+            - subway
+      FantasyHistorical:
+        ExplicitTags:
+          Source: danbooru
+          Values:
+            - castle
+            - palace
+            - temple
+            - shrine
+            - dungeon
+            - medieval_town
+            - village
+            - marketplace
+            - battlefield
+            - graveyard
+            - ruins
+      SciFi:
+        ExplicitTags:
+          Source: danbooru
+          Values:
+            - futuristic_city
+            - cyberpunk_city
+            - ruined_city
+            - spaceship
+            - space_station
+            - moon_surface
+            - alien_planet
+            - cloudscape
+
+    WeatherTypes:
+      Definition: Atmospheric conditions; usually unique per scene.
+      Attributes:
+        - unique
+      ExplicitTags:
+        Source: danbooru
+        Values:
+          - clear
+          - cloudy
+          - overcast
+          - rain
+          - drizzle
+          - thunderstorm
+          - snow
+          - blizzard
+          - fog
+          - mist
+          - haze
+          - sunny
+          - windy
+          - stormy
+          - dust_storm
+          - tornado
+
+    Lighting:
+      Definition: Illumination style and direction.
+      Attributes:
+        - non_unique
+      ExplicitTags:
+        Source: danbooru
+        Values:
+          - backlit
+          - spotlight
+          - rim_light
+          - soft_light
+          - hard_light
+          - ambient_light
+          - silhouette
+          - neon_glow
+          - candlelight
+          - moonlight
+
+    Colors:
+      Definition: General color tokens usable as palette hints.
+      ExplicitTags:
+        Source: danbooru
+        Values:
+          - red
+          - orange
+          - yellow
+          - green
+          - blue
+          - purple
+          - pink
+          - brown
+          - black
+          - white
+          - gray
+          - cyan
+          - magenta
+          - turquoise
+          - gold
+          - silver
+          - bronze
+          - teal
+          - beige
+          - maroon
+          - indigo
+
+    HumanSkinColors:
+      Definition: Human skin tone descriptors.
+      ExplicitTags:
+        Source: danbooru
+        Values:
+          - tan
+          - pale
+          - fair
+          - olive
+          - brown
+          - dark_brown
+          - black
+          - light_brown
+          - golden
+          - ruddy
+
+  CompositionCamera:
+    Definition: Technical framing: perspective, placement, and spatial relations.
+
+    CameraPerspectives:
+      Definition: Viewpoint and lens perspective.
+      ExplicitTags:
+        Source: danbooru
+        Values:
+          - from_above
+          - from_below
+          - wide_angle
+          - close_up
+          - extreme_close_up
+          - over_the_shoulder
+          - first_person_view
+          - third_person_view
+          - tilted_angle
+          - panoramic
+
+    ObjectRelationships:
+      Definition: Spatial relations between subjects and objects.
+      ExplicitTags:
+        Source: danbooru
+        Values:
+          - "on_top, table"
+          - "on_top, bed"
+          - "on_top, roof"
+          - "on_top, car"
+          - "under, stairs"
+          - "under, table"
+          - "under, bridge"
+          - "under, tree"
+          - "next_to, chair"
+          - "next_to, wall"
+          - "next_to, lamp"
+          - "behind, curtain"
+          - "behind, tree"
+          - "behind, wall"
+          - "inside, room"
+          - "inside, box"
+          - "inside, car"
+          - "inside, building"
+          - "above, city"
+          - "above, mountain"
+          - "above, crowd"
+          - "in_front_of, mirror"
+          - "in_front_of, computer"
+          - "in_front_of, window"
+          - "holding, sword"
+          - "holding, book"
+          - "holding, phone"
+          - "carrying, bag"
+          - "carrying, umbrella"
+          - "carrying, weapon"

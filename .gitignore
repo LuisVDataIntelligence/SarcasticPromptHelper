@@ -1,0 +1,61 @@
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Node
+node_modules/
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Env / Secrets
+.env
+.env.*
+!*.env.example
+
+# Logs & PIDs
+logs/
+*.log
+*.pid
+*.pid.lock
+
+# Build / Dist
+dist/
+build/
+coverage/
+tmp/
+temp/
+.cache/
+
+# Test Artifacts
+coverage-final.json
+jest-html-reporters-*.html
+
+# Generated Assets
+public/generated/
+static/generated/
+
+# Misc
+*.tgz
+*.tar
+*.tar.gz
+*.zip
+*.orig
+*.bak
+*.tmp
